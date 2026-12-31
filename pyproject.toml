@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.170.8",
-    "numpy>=2.0",
+    "numpy>=2.6.0",
     "python-multipart>=0.0.37",
     "pywhispercpp>=1.5.3",
     "uvicorn>=0.58.0",
