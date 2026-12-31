@@ -1,0 +1,43 @@
+[project]
+name = "transcribe"
+version = "0.1.0"
+description = "使用 whisper.cpp 将音视频文件转写为文字的 HTTP 服务"
+readme = "README.md"
+authors = [
+    { name = "Travis Zhang", email = "wr.zhang25@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.170.8",
+    "numpy>=2.0",
+    "python-multipart>=0.0.37",
+    "pywhispercpp>=1.5.3",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+transcribe = "transcribe:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 让测试可以直接导入 scripts 文件夹里的脚本
+pythonpath = ["scripts"]
+# 默认跳过集成测试，运行集成测试需加 -m integration
+addopts = "-m 'not integration' --strict-markers"
+markers = [
+    "integration: 下载并运行真实的 Whisper 模型",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

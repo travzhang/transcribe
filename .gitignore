@@ -1,0 +1,15 @@
+# Python 生成的文件
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# 虚拟环境
+.venv
+
+.idea
+
+# 脚本默认的输出文件夹
+/output/
